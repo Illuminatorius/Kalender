@@ -1,0 +1,194 @@
+/* Globale Stile */
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    /* Stellt sicher, dass Body 100% des Viewports einnimmt */
+    min-height: 100vh;
+    min-width: 100vw; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Scrollen im Body zulassen */
+    overflow: auto; 
+}
+
+.calendar-container {
+    max-width: 95vw; 
+    max-height: 95vh;
+    padding: 2vh 2vw;
+    background-color: #ffffff;
+    border-radius: 18px; 
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    margin: 1vh 1vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Vertikales Scrollen im Container erlauben */
+    overflow-y: auto; 
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4vh;
+    color: #A00000; /* Hauptfarbe Rot */
+    text-align: center;
+    margin-bottom: 2.5vh;
+    flex-shrink: 0;
+    text-shadow: 3px 3px 5px rgba(0,0,0,0.15);
+}
+
+/* Grid-Layout für den Kalender */
+.advent-calendar {
+    display: grid;
+    /* 4 Spalten für größere, breitere Türchen (6 Reihen) */
+    grid-template-columns: repeat(4, 1fr); 
+    flex-grow: 1; 
+    gap: 1.5vh 1.5vw;
+    width: 100%;
+}
+
+/* Stil für ein einzelnes Türchen */
+.door {
+    position: relative;
+    aspect-ratio: 1 / 1; 
+    border-radius: 10px; 
+    perspective: 1000px; 
+    cursor: pointer;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    overflow: hidden; 
+}
+
+/* Die Vorderseite des Türchens und der Inhalt (für den 3D-Flip) */
+.door-front, .door-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px; 
+    backface-visibility: hidden; 
+    transition: transform 0.6s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: hidden; 
+}
+
+/* Vorderseite: Geschlossenes Türchen */
+.door-front {
+    background-color: #A00000; /* Rot */
+    color: white;
+    font-size: 5vh; /* Größe der Türnummer */
+    font-weight: bold;
+    border: 4px solid #FFD700; /* Goldrand */
+    transform: rotateY(0deg);
+    z-index: 2;
+}
+
+/* Inhalt: Geöffnetes Türchen */
+.door-content {
+    background-color: #FFFACD; /* Helles Creme/Gelb */
+    color: #333;
+    flex-direction: column;
+    text-align: center;
+    transform: rotateY(180deg); 
+    border: 4px solid #8B4513; /* Brauner Rand */
+    z-index: 1;
+    cursor: default;
+}
+
+/* Stil für den Link-Container (enthält nur das Bild) */
+.door-content .content-link {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    
+    /* Flexbox sorgt für die vertikale und horizontale Zentrierung des Bildes */
+    display: flex; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2vh; 
+    box-sizing: border-box;
+
+    text-decoration: none; 
+    color: #333; 
+    cursor: pointer; 
+}
+
+/* Stil für Bilder im geöffneten Türchen */
+.door-content img {
+    max-width: 95%; 
+    /* Bild nutzt 85% der vertikalen Türhöhe, da kein Text vorhanden ist */
+    max-height: 85%;
+    height: auto;
+    border-radius: 8px; 
+    object-fit: contain; 
+    margin-bottom: 0; /* Kein Abstand nach unten nötig */
+}
+
+
+/* Zustand nach dem Klicken (Flip-Effekt) */
+.door.open .door-front {
+    transform: rotateY(-180deg);
+}
+
+.door.open .door-content {
+    transform: rotateY(0deg);
+}
+
+
+/* --- SPEZIELLE STILE FÜR TÜRE 6 und 24 (Grün/Gold) --- */
+
+/* Geschlossene Vorderseite (Grün mit Goldrand) */
+#door-6 .door-front,
+#door-24 .door-front {
+    background-color: #006400; /* Dunkelgrün */
+    color: #FFD700; /* Goldene Schrift */
+    border: 4px solid #FFD700; 
+}
+
+/* Inhalt (Geöffnet) */
+#door-6 .door-content,
+#door-24 .door-content {
+    background-color: #E6FFE6; /* Sehr helles Grün */
+    border: 4px solid #006400; 
+}
+
+/* Schrift im Inhalt (Link) */
+#door-6 .door-content .content-link,
+#door-24 .door-content .content-link {
+    color: #006400; /* Dunkelgrüne Schrift im Inhalt (falls Text nachträglich eingefügt wird) */
+}
+
+
+/* --- Responsives Design (Anpassung der Spalten bei kleineren Bildschirmen) --- */
+
+@media (min-width: 1200px) {
+    .advent-calendar {
+        grid-template-columns: repeat(4, 1fr); /* 4 Spalten als Standard */
+    }
+}
+
+@media (max-width: 1199px) and (min-width: 900px) { /* Laptops / Tablets */
+    .advent-calendar {
+        grid-template-columns: repeat(3, 1fr); /* Reduzierung auf 3 Spalten */
+    }
+}
+@media (max-width: 899px) and (min-width: 600px) { /* Kleinere Tablets */
+    .advent-calendar {
+        grid-template-columns: repeat(2, 1fr); /* Reduzierung auf 2 Spalten */
+    }
+}
+@media (max-width: 599px) { /* Mobilgeräte */
+    .advent-calendar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .door-front {
+        /* Schriftgröße basierend auf Breite des Viewports für Mobilgeräte */
+        font-size: 7vw;
+    }
+}
